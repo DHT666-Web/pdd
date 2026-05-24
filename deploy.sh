@@ -14,5 +14,5 @@ pip install -r requirements.txt -q
 pkill -f "uvicorn main:app" 2>/dev/null||true
 pkill -f "streamlit run app.py" 2>/dev/null||true
 sleep 2
-nohup python -m uvicorn main:app --host 0.0.0.0 --port 8000>$L/b.log 2>&1&
-nohup python -m streamlit run app.py --server.port 8501 --server.address 0.0.0.0>$L/f.log 2>&1&
+nohup python -m uvicorn main:app --host 0.0.0.0 --port 8000 >$L/b.log 2>&1 &
+nohup python -m streamlit run app.py --server.port 8501 --server.address 0.0.0.0 >$L/f.log 2>&1 &
