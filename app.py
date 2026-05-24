@@ -3,7 +3,7 @@ import streamlit as st
 
 API_BASE = "http://localhost:8000/api"
 
-st.set_page_config(page_title="用户管理后台", layout="wide")
+st.set_page_config(page_title="管理后台", layout="wide")
 
 st.title("管理后台")
 
