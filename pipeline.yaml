@@ -1,0 +1,45 @@
+# 阿里云云效流水线配置示例
+# 将此内容复制到云效流水线的 YAML 编辑器中使用
+
+stages:
+  build:
+    name: "构建阶段"
+    jobs:
+      build_job:
+        runsOn: docker # 使用云效默认构建集群
+        steps:
+          - step: "检出代码"
+            uses: checkout@v1
+            with:
+              ref: main
+
+          - step: "打包制品"
+            script:
+              # 将项目文件打包为 tgz
+              - tar czvf package.tgz main.py app.py requirements.txt init.sql deploy.sh
+
+          - step: "上传制品"
+            uses: artifactUpload@v1
+            with:
+              artifactName: app-package
+              artifactPaths: |
+                package.tgz
+
+  deploy:
+    name: "部署阶段"
+    jobs:
+      deploy_job:
+        runsOn: ecs # 在 ECS 上执行
+        steps:
+          - step: "下载制品"
+            uses: artifactDownload@v1
+            with:
+              artifactName: app-package
+              # 云效会将制品下载到默认路径，通常为 /home/admin/app/ 或流水线的下载目录
+
+          - step: "执行部署脚本"
+            script:
+              # 确保 deploy.sh 有执行权限
+              - chmod +x deploy.sh
+              # 运行部署脚本
+              - sh deploy.sh restart
