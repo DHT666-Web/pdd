@@ -31,6 +31,12 @@ jobs:
         run: |
           docker push ${{ secrets.ACR_REGISTRY }}/${{ secrets.ACR_NAMESPACE }}/${{ env.IMAGE_NAME }}:latest
 
+      - name: Push mysql image to ACR
+        run: |
+          docker pull mysql:8.0
+          docker tag mysql:8.0 ${{ secrets.ACR_REGISTRY }}/${{ secrets.ACR_NAMESPACE }}/mysql:8.0
+          docker push ${{ secrets.ACR_REGISTRY }}/${{ secrets.ACR_NAMESPACE }}/mysql:8.0
+
       - name: Deploy to ECS
         uses: appleboy/ssh-action@v1.0.3
         with:
